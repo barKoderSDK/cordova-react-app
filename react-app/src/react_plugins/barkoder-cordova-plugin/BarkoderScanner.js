@@ -49,12 +49,12 @@ exports.setFlashEnabled = function (enabled, success, error) {
 
 /**
  * Controls whether the front camera preview is horizontally mirrored.
- * @param {*} enabled - Set to true to mirror the preview, false to disable mirroring.
+ * @param {*} value - Set to true to mirror the preview, false to disable mirroring.
  * @param {*} success - The callback function to be invoked on successful execution
  * @param {*} error - The callback function to be invoked on execution error
  */
-exports.setPreviewMirrored = function (enabled, success, error) {
-  exec(success, error, barkoderScanner, "setPreviewMirrored", [enabled]);
+exports.setPreviewMirrored = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setPreviewMirrored", [value]);
 };
 
 exports.startCamera = function (success, error) {
@@ -293,12 +293,12 @@ exports.setBarkoderResolution = function (resolution, success, error) {
 
 /**
  * Sets the style of the visual marker drawn at the center of the Region of Interest (ROI).
- * @param {*} roiCenterMark - The ROI center mark style to set
+ * @param {*} value - The ROI center mark style to set
  * @param {*} success - The callback function to be invoked on successful execution
  * @param {*} error - The callback function to be invoked on execution error
  */
-exports.setRoiCenterMark = function (roiCenterMark, success, error) {
-  exec(success, error, barkoderScanner, "setRoiCenterMark", [roiCenterMark]);
+exports.setRoiCenterMark = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setRoiCenterMark", [value]);
 };
 
 /**
@@ -486,6 +486,64 @@ exports.setThresholdBetweenDuplicatesScans = function (
 };
 
 /**
+ * Sets how many times the same barcode must be detected within resultConfirmationTimeoutMs before it is returned. Default value is 1
+ * @param {*} resultConfirmationCount - The number of detections required before the barcode is returned
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setResultConfirmationCount = function (
+  resultConfirmationCount,
+  success,
+  error
+) {
+  exec(success, error, barkoderScanner, "setResultConfirmationCount", [
+    resultConfirmationCount,
+  ]);
+};
+
+/**
+ * Sets the time window (in milliseconds) in which resultConfirmationCount detections of the same barcode must occur. Default value is 3000
+ * @param {*} resultConfirmationTimeoutMs - The time window in milliseconds. Value of 0 or less disables the timeout
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setResultConfirmationTimeoutMs = function (
+  resultConfirmationTimeoutMs,
+  success,
+  error
+) {
+  exec(success, error, barkoderScanner, "setResultConfirmationTimeoutMs", [
+    resultConfirmationTimeoutMs,
+  ]);
+};
+
+/**
+ * Sets the minimum time (in milliseconds) a barcode must stay in view, counted from its first detection, before it is returned. Default value is 0
+ * @param {*} resultConfirmationMinDurationMs - The minimum time in milliseconds
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setResultConfirmationMinDurationMs = function (
+  resultConfirmationMinDurationMs,
+  success,
+  error
+) {
+  exec(success, error, barkoderScanner, "setResultConfirmationMinDurationMs", [
+    resultConfirmationMinDurationMs,
+  ]);
+};
+
+/**
+ * With result confirmation on: a barcode still being confirmed starts its confirmation over when another barcode is read and it hasn't been read for this many milliseconds. 0 turns it off (default).
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setResultConfirmationResetOnNewBarcodeMs = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setResultConfirmationResetOnNewBarcodeMs", [value]);
+};
+
+/**
  * Sets whether the deblurring feature for UPC/EAN barcodes is enabled
  * @param {*} enabled - Set to true to enable UPC/EAN deblur, false to disable it
  * @param {*} success - The callback function to be invoked on successful execution
@@ -584,12 +642,12 @@ exports.setMatchFilter = function (value, success, error) {
  * Controls whether only results matching `matchFilter` are returned.
  * If `false`, all decoded results are returned, including unmatched results.
  * This option only applies when a match filter is active.
- * @param {*} enabled - Set to true to return only matched results, false to return all
+ * @param {*} value - Set to true to return only matched results, false to return all
  * @param {*} success - The callback function to be invoked on successful execution
  * @param {*} error - The callback function to be invoked on execution error
  */
-exports.setReturnOnlyMatchedResults = function (enabled, success, error) {
-  exec(success, error, barkoderScanner, "setReturnOnlyMatchedResults", [enabled]);
+exports.setReturnOnlyMatchedResults = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setReturnOnlyMatchedResults", [value]);
 };
 
 /**
@@ -698,12 +756,24 @@ exports.setCustomOptionGlobal = function (option, value, success, error) {
 
 /**
  * Sets the camera's exposure dynamically based on the provided intensity, cycling through predefined compensation values.
- * @param {*} intesnity - The integer value for the exposure intensity.
+ * @param {*} intensity - The integer value for the exposure intensity.
  * @param {*} success - The callback function to be invoked on successful execution
  * @param {*} error - The callback function to be invoked on execution error
  */
-exports.setDynamicExposure = function (intesnity, success, error) {
-  exec(success, error, barkoderScanner, "setDynamicExposure", [intesnity]);
+exports.setDynamicExposure = function (intensity, success, error) {
+  exec(success, error, barkoderScanner, "setDynamicExposure", [intensity]);
+};
+
+/**
+ * Cycles through the supplied exposure compensation values. An empty array stops cycling and resets compensation to zero.
+ * @param {*} values - The exposure compensation offsets, such as [-1, 0, 1].
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setExposureCompensationSequence = function (values, success, error) {
+  exec(success, error, barkoderScanner, "setExposureCompensationSequence", [
+    values,
+  ]);
 };
 
 /**
@@ -1000,24 +1070,24 @@ exports.setARHeaderTextFormat = function (value, success, error) {
  * When AR mode is `matchFilter`, controls whether only matched results are returned.
  * If `false`, all detected results are returned, while unmatched results remain marked through `isMatched`.
  * This option only applies when `arMode == matchFilter` and a match filter is active.
- * @param {*} enabled - Boolean toggle.
+ * @param {*} value - Boolean toggle.
  * @param {*} success
  * @param {*} error
  */
-exports.setARReturnOnlyMatchedResults = function (enabled, success, error) {
-  exec(success, error, barkoderScanner, "setARReturnOnlyMatchedResults", [enabled]);
+exports.setARReturnOnlyMatchedResults = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARReturnOnlyMatchedResults", [value]);
 };
 
 /**
  * When AR mode is `matchFilter`, controls whether only matched results are displayed.
  * If `false`, all decoded results are displayed, including unmatched results.
  * This option only applies when `arMode == matchFilter` and a match filter is active.
- * @param {*} enabled - Boolean toggle.
+ * @param {*} value - Boolean toggle.
  * @param {*} success
  * @param {*} error
  */
-exports.setARDisplayOnlyMatchedResults = function (enabled, success, error) {
-  exec(success, error, barkoderScanner, "setARDisplayOnlyMatchedResults", [enabled]);
+exports.setARDisplayOnlyMatchedResults = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARDisplayOnlyMatchedResults", [value]);
 };
 
 /**
@@ -1437,6 +1507,48 @@ exports.getThresholdBetweenDuplicatesScans = function (success, error) {
     "getThresholdBetweenDuplicatesScans",
     []
   );
+};
+
+/**
+ * Retrieves how many times the same barcode must be detected within resultConfirmationTimeoutMs before it is returned
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getResultConfirmationCount = function (success, error) {
+  exec(success, error, barkoderScanner, "getResultConfirmationCount", []);
+};
+
+/**
+ * Retrieves the time window (in milliseconds) in which resultConfirmationCount detections of the same barcode must occur
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getResultConfirmationTimeoutMs = function (success, error) {
+  exec(success, error, barkoderScanner, "getResultConfirmationTimeoutMs", []);
+};
+
+/**
+ * Retrieves the minimum time (in milliseconds) a barcode must stay in view before it is returned
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getResultConfirmationMinDurationMs = function (success, error) {
+  exec(
+    success,
+    error,
+    barkoderScanner,
+    "getResultConfirmationMinDurationMs",
+    []
+  );
+};
+
+/**
+ * Retrieves the time (in milliseconds) after which a barcode still being confirmed starts its confirmation over when another barcode is read.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getResultConfirmationResetOnNewBarcodeMs = function (success, error) {
+  exec(success, error, barkoderScanner, "getResultConfirmationResetOnNewBarcodeMs", []);
 };
 
 /**

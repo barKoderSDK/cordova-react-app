@@ -143,6 +143,12 @@ export class BarkoderConfig {
   powerSavingMode?: number;
   beepOnSuccessEnabled?: boolean;
   vibrateOnSuccessEnabled?: boolean;
+  thresholdBetweenDuplicatesScans?: number;
+  showDuplicatesLocations?: boolean;
+  resultConfirmationCount?: number;
+  resultConfirmationTimeoutMs?: number;
+  resultConfirmationMinDurationMs?: number;
+  resultConfirmationResetOnNewBarcodeMs?: number;
   decoder?: DekoderConfig;
   arConfig?: BarkoderARConfig;
 

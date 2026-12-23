@@ -11,7 +11,7 @@ This is a starter app example with React JS, showcasing the integration of the b
 - Leverages Cordova for seamless cross-platform deployment to iOS and Android.
 - Supports a wide range of barcode types, including 1D and 2D barcodes. Full list [can be found here.](https://barkoder.com/barcode-types)
 
-# barKoder Barcode Scanner SDK plugin for Cordova (v1.7.2)
+# barKoder Barcode Scanner SDK plugin for Cordova (v1.7.5)
 
 The barKoder Barcode Scanner SDK is designed to transform smartphones and tablets into rugged barcode scanning devices. It boasts a robust barcode reading engine that supports various barcode types with exceptional speed and recognition rates.
 
@@ -46,7 +46,7 @@ The Cordova SDK is fully documented here:
 
 ## Trial License
 
-If you run the barKoder Barcode Scanner SDK without a valid trial or production license, all results upon successful barcode scans will be partially masked by asterisks (\*). You can get a trial license simply by [registering on the barKoder Portal](https://barkoder.com/register) and utilizing the self-service for [Evaluation License Generation](https://barkoder.com/spr/new)! Each trial license will be good for an initial duration of 30 days and can be deployed to up to 25 devices. For any custom requirements, contact our sales team via sales@barkoder.com
+If you run the barKoder Barcode Scanner SDK without a valid trial or production license, all results upon successful barcode scans will be partially masked by asterisks (\*). You can get a trial license simply by [registering on the barKoder Portal](https://barkoder.com/register) and utilizing the self-service for [Evaluation License Generation](https://barkoder.com/trial)! Each trial license will be good for an initial duration of 30 days and can be deployed to up to 25 devices. For any custom requirements, contact our sales team via sales@barkoder.com
 
 **Note:** Trial licenses are for development or staging environments only. Do not publish a trial license with your app to public stores.
 
@@ -98,27 +98,27 @@ Cordova is a cross-platform app runtime that makes it easy to build web apps tha
 4. **Add barkoder-cordova Plugin:**
 
 ```bash
- cordova plugin add barkoder-cordova@1.7.2
+ cordova plugin add barkoder-cordova@1.7.5
 ```
 
-5. **Create a New React Application:**
+5. **Create a New React Application** (with [Vite](https://vite.dev); Create React App has been deprecated since February 2025):
 
 ```bash
- npx create-react-app react_app
+ npm create vite@latest react-app -- --template react
 ```
 
 6. **Configure React Build Output for Cordova:** </br>
-   > Update the react_app project's build configuration to output to the www directory, which is used by Cordova for building mobile applications.
-   > Create scripts folder and inside create copy-to-cordova.js that contains code for build configuration output to the www directory.
-   > Edit package.json in your React project (react_app) to set the build output directory:
+   > Cordova loads the app from files, so the build needs relative paths: in `react-app/vite.config.mjs` set `base: './'` (and `build.outDir: 'build'` to match the steps below).
+   > Create `scripts/copy-to-cordova.js`, which copies the barkoder-cordova plugin's JavaScript from Cordova's `plugins/` folder into `src/react_plugins/` (see this repository's copy).
+   > Edit package.json in your React project (react-app) so the plugin copy runs before each build:
 
 ```bash
   "scripts": {
-  "start": "react-scripts start",
-  "build": "react-scripts build && npm run copy-to-cordova",
+  "start": "vite",
+  "build": "vite build",
+  "prebuild": "node ./scripts/copy-to-cordova.js",
   "copy-to-cordova": "node ./scripts/copy-to-cordova.js",
-  "test": "react-scripts test",
-  "eject": "react-scripts eject"
+  "preview": "vite preview"
 },
 ```
 
@@ -130,7 +130,7 @@ Cordova is a cross-platform app runtime that makes it easy to build web apps tha
  npm run build
 ```
 
-8. **Make sure cordova.js script is included in public/index.html:**
+8. **Make sure cordova.js script is included in index.html:**
 
 ```bash
     <script src="cordova.js"></script>
@@ -151,7 +151,7 @@ Cordova is a cross-platform app runtime that makes it easy to build web apps tha
 
 ## React:
 
-**In your components/[fileName].js:**
+**In your components/[fileName].jsx:**
 
 ```bash
 import React, { useRef, useState, useEffect } from 'react';

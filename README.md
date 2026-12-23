@@ -98,27 +98,27 @@ Cordova is a cross-platform app runtime that makes it easy to build web apps tha
 4. **Add barkoder-cordova Plugin:**
 
 ```bash
- cordova plugin add barkoder-cordova@1.7.2
+ cordova plugin add barkoder-cordova@1.7.5
 ```
 
-5. **Create a New React Application:**
+5. **Create a New React Application** (with [Vite](https://vite.dev); Create React App has been deprecated since February 2025):
 
 ```bash
- npx create-react-app react_app
+ npm create vite@latest react-app -- --template react
 ```
 
 6. **Configure React Build Output for Cordova:** </br>
-   > Update the react_app project's build configuration to output to the www directory, which is used by Cordova for building mobile applications.
-   > Create scripts folder and inside create copy-to-cordova.js that contains code for build configuration output to the www directory.
-   > Edit package.json in your React project (react_app) to set the build output directory:
+   > Cordova loads the app from files, so the build needs relative paths: in `react-app/vite.config.mjs` set `base: './'` (and `build.outDir: 'build'` to match the steps below).
+   > Create `scripts/copy-to-cordova.js`, which copies the barkoder-cordova plugin's JavaScript from Cordova's `plugins/` folder into `src/react_plugins/` (see this repository's copy).
+   > Edit package.json in your React project (react-app) so the plugin copy runs before each build:
 
 ```bash
   "scripts": {
-  "start": "react-scripts start",
-  "build": "react-scripts build && npm run copy-to-cordova",
+  "start": "vite",
+  "build": "vite build",
+  "prebuild": "node ./scripts/copy-to-cordova.js",
   "copy-to-cordova": "node ./scripts/copy-to-cordova.js",
-  "test": "react-scripts test",
-  "eject": "react-scripts eject"
+  "preview": "vite preview"
 },
 ```
 
@@ -130,7 +130,7 @@ Cordova is a cross-platform app runtime that makes it easy to build web apps tha
  npm run build
 ```
 
-8. **Make sure cordova.js script is included in public/index.html:**
+8. **Make sure cordova.js script is included in index.html:**
 
 ```bash
     <script src="cordova.js"></script>
@@ -151,7 +151,7 @@ Cordova is a cross-platform app runtime that makes it easy to build web apps tha
 
 ## React:
 
-**In your components/[fileName].js:**
+**In your components/[fileName].jsx:**
 
 ```bash
 import React, { useRef, useState, useEffect } from 'react';

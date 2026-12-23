@@ -11,7 +11,7 @@ This is a starter app example with React JS, showcasing the integration of the b
 - Leverages Cordova for seamless cross-platform deployment to iOS and Android.
 - Supports a wide range of barcode types, including 1D and 2D barcodes. Full list [can be found here.](https://barkoder.com/barcode-types)
 
-# barKoder Barcode Scanner SDK plugin for Cordova (v1.7.2)
+# barKoder Barcode Scanner SDK plugin for Cordova (v1.7.5)
 
 The barKoder Barcode Scanner SDK is designed to transform smartphones and tablets into rugged barcode scanning devices. It boasts a robust barcode reading engine that supports various barcode types with exceptional speed and recognition rates.
 
@@ -46,7 +46,7 @@ The Cordova SDK is fully documented here:
 
 ## Trial License
 
-If you run the barKoder Barcode Scanner SDK without a valid trial or production license, all results upon successful barcode scans will be partially masked by asterisks (\*). You can get a trial license simply by [registering on the barKoder Portal](https://barkoder.com/register) and utilizing the self-service for [Evaluation License Generation](https://barkoder.com/spr/new)! Each trial license will be good for an initial duration of 30 days and can be deployed to up to 25 devices. For any custom requirements, contact our sales team via sales@barkoder.com
+If you run the barKoder Barcode Scanner SDK without a valid trial or production license, all results upon successful barcode scans will be partially masked by asterisks (\*). You can get a trial license simply by [registering on the barKoder Portal](https://barkoder.com/register) and utilizing the self-service for [Evaluation License Generation](https://barkoder.com/trial)! Each trial license will be good for an initial duration of 30 days and can be deployed to up to 25 devices. For any custom requirements, contact our sales team via sales@barkoder.com
 
 **Note:** Trial licenses are for development or staging environments only. Do not publish a trial license with your app to public stores.
 
